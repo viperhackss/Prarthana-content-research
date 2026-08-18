@@ -48,10 +48,21 @@ Two keyless YouTube endpoints do most of the work:
   `maxresdefault` is a true 16:9 frame but is missing on many older uploads, so a
   failed load steps down to `hqdefault`, and only then falls back to the category
   glyph. That same chain covers deleted videos and blocked image hosts.
-- **Playlist artwork, titles and channel names** come from YouTube's **oEmbed**
-  endpoint (`youtube.com/oembed?format=json&url=…`) — no key, no quota. Playlists
-  have no derivable thumbnail URL the way videos do, so without this every series
-  tile would be a bare glyph. Results are cached in `sessionStorage`.
+- **Series and playlist tiles use `coverVideoId`** — a real video from that same
+  source, named in `data.js`. A playlist has no thumbnail URL you can derive the way
+  a video does, so without this every series tile would be a bare glyph. Because it
+  resolves to a plain `i.ytimg.com` image, it needs no API key, no CORS preflight
+  and no network round-trip beyond the image itself. This is what makes tile art
+  reliable rather than best-effort.
+- **oEmbed** (`youtube.com/oembed?format=json&url=…`) fills in the remainder — real
+  artwork, canonical title and channel name for playlists that have no cover set.
+  No key, no quota, cached in `sessionStorage`. It is now an enhancement rather
+  than a dependency: a tile that already has a cover still never calls it.
+
+Of 127 entries, 91 tiles carry a real still without any network call beyond the
+image. The rest are channels, search-resolved entries and external archives — things
+that genuinely have no thumbnail to show, where the category glyph is the honest
+answer.
 
 oEmbed doubles as a **keyless validity check**: the course view calls it on load and
 reports whether the playlist id actually resolves, so a private, deleted or renamed

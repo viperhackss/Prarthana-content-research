@@ -35,7 +35,7 @@ html = sub(html,
   '<script src="assets/js/data.js"></script>\n<script src="assets/js/app.js"></script>',
   '<script>window.PCR_STANDALONE = true;</script>\n<script>\n' + data + '\n</script>\n<script>\n' + app + '\n</script>');
 html = sub(html, '<a href="RESEARCH-SOURCE.md">Source brief</a>',
-  '<span>Preview build — if a video does not play, this page’s sandbox is blocking YouTube; use “Watch on YouTube”.</span>');
+  '<span>Preview build — this page’s sandbox blocks youtube.com, so tiles show their category glyph instead of video stills and players may not start. Both work on the hosted site; use “Watch on YouTube” here.</span>');
 
 const out = path.join(root, 'dist-standalone.html');
 fs.writeFileSync(out, html);

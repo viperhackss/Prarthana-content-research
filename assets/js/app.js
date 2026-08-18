@@ -62,6 +62,7 @@ function enrichThumbs() {
   $$('.tile-item[data-oembed]').forEach(tile => {
     const thumb = $('.thumb', tile);
     if (!thumb || thumb.dataset.enriched) return;
+    if ($('img', thumb)) return;             // a cover still is already showing
     thumb.dataset.enriched = '1';
     oembed(tile.dataset.oembed).then(d => {
       if (!d || !d.thumbnail_url) return;
@@ -224,18 +225,21 @@ function itemTile(it, showCat) {
   const affordance = '<span class="play"><i><svg><use href="#i-'
     + (playable ? 'play' : 'ext') + '"/></svg></i></span>';
 
-  /* Deleted videos and blocked image hosts both 404 the thumbnail; fall back to the glyph. */
+  /* A series has no thumbnail of its own, so it borrows a real still from the same
+     source via coverVideoId — a direct image URL, no API and no CORS. Deleted videos
+     and blocked image hosts both 404, and fall back to the glyph. */
   const glyph = '<span class="thumb-glyph"><svg><use href="#y-' + cat.glyph + '"/></svg></span>';
-  const media = it.videoId
-    ? '<img src="' + thumbOf(it.videoId, 0) + '" alt="" loading="lazy" decoding="async"'
-      + ' data-vid="' + esc(it.videoId) + '" data-step="0" onerror="pcrThumbFail(this)">'
+  const stillId = it.videoId || it.coverVideoId;
+  const media = stillId
+    ? '<img src="' + thumbOf(stillId, 0) + '" alt="" loading="lazy" decoding="async"'
+      + ' data-vid="' + esc(stillId) + '" data-step="0" onerror="pcrThumbFail(this)">'
       + glyph + affordance
     : glyph + affordance;
 
   const oe = it.playlistId ? ' data-oembed="' + esc(playlistUrl(it.playlistId)) + '"' : '';
 
   return '<' + tag + ' class="tile tile-item" style="--accent:' + cat.accent + '"' + attr + oe + '>'
-    + '<span class="thumb' + (it.videoId ? '' : ' thumb-art') + '">' + media
+    + '<span class="thumb' + (stillId ? '' : ' thumb-art') + '">' + media
       + '<span class="thumb-kind">' + esc(KIND_LABEL[it.kind] || it.kind) + '</span>'
       + (it.kind === 'video' && it.scope ? '<span class="thumb-len">' + esc(it.scope) + '</span>' : '')
     + '</span>'

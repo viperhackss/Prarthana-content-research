@@ -659,4 +659,531 @@ const CAVEATS = [
   'The Vaimānika Śāstra should be presented only as a debunked 20th-century text (dictated 1918–1923; IISc 1974 study), never as evidence of ancient aviation.'
 ];
 
+
+/* ==================================================================
+   Additions from the follow-up research documents (p1–p4).
+   Every id below appeared in those documents alongside its real title.
+   Deliberately left out: personal-library playlists ("Favorites",
+   "Skin care", "Uploads from…"), off-topic items, content-farm Gita
+   summaries, and the sensationalist genre the brief says to exclude —
+   "Aliens, Mahabharat & Power of Vedic Science", the quantum-physics
+   -proves-the-Upanishads talks, and Rajiv Dixit's health playlist.
+   ================================================================== */
+const ADDITIONS = {
+
+  gita: [
+    { id:'v-QoHk4h4YWlg', kind:'video', videoId:'QoHk4h4YWlg',
+      title:'Bhagavad Gita Chapter 1 Summary', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 1',
+      covers:'Chapter 1 in full, opening a multi-year verse-by-verse series',
+      fit:'The entry point to the most systematic English Gita series available',
+      url:'https://www.youtube.com/watch?v=QoHk4h4YWlg' },
+
+    { id:'v-6HuD2JJzzjs', kind:'video', videoId:'6HuD2JJzzjs',
+      title:'Bhagavad Gita — Chapter 2, Verses 1–10', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 2',
+      covers:'Arjuna’s despondency and Krishna’s opening reply',
+      fit:'Where the philosophical argument actually begins',
+      url:'https://www.youtube.com/watch?v=6HuD2JJzzjs' },
+
+    { id:'v-Z71Fb3hF4qk', kind:'video', videoId:'Z71Fb3hF4qk',
+      title:'Bhagavad Gita — Chapter 13, Verses 22–23', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 159',
+      covers:'The field and the knower of the field',
+      fit:'Sample of the series deep in its stride',
+      url:'https://www.youtube.com/watch?v=Z71Fb3hF4qk' },
+
+    { id:'v-Z2lsu6ZaKUo', kind:'video', videoId:'Z2lsu6ZaKUo',
+      title:'Bhagavad Gita Class 01 — Chapter 1, Verse 1', speaker:'Swami Tadatmananda (Arsha Bodha Center)',
+      lang:['English'], audience:'both', conf:'H', scope:'Class 1',
+      covers:'Traditional Vedanta reading, verse by verse from the first line',
+      fit:'Measured, unhurried teaching for a serious beginner',
+      url:'https://www.youtube.com/watch?v=Z2lsu6ZaKUo' },
+
+    { id:'v-tCf3zQGQHlU', kind:'video', videoId:'tCf3zQGQHlU',
+      title:'Bhagavad Gita Class 43 — Chapter 5, Verses 15–18', speaker:'Swami Tadatmananda (Arsha Bodha Center)',
+      lang:['English'], audience:'both', conf:'H', scope:'Class 43',
+      covers:'Action, renunciation and the equal vision',
+      fit:'Shows the pace the series settles into',
+      url:'https://www.youtube.com/watch?v=tCf3zQGQHlU' },
+
+    { id:'v-mBIviDJZkEY', kind:'video', videoId:'mBIviDJZkEY',
+      title:'गीता-3: जब सत्य गरजता है', speaker:'आचार्य प्रशांत',
+      lang:['Hindi'], audience:'secular', conf:'H', scope:'~1 hr',
+      covers:'Non-devotional Advaita reading of the Gita’s confrontation with self-deception',
+      fit:'Hindi, philosophically hard-edged; strong for a skeptical listener',
+      url:'https://www.youtube.com/watch?v=mBIviDJZkEY' },
+
+    { id:'v-WITUOwi3EYk', kind:'video', videoId:'WITUOwi3EYk',
+      title:'Complete Bhagavad Gita — Sanskrit guided chant with meaning', speaker:'Guided recitation, all chapters incl. Dhyanam',
+      lang:['Sanskrit','English'], audience:'both', conf:'H', scope:'Full 18 chapters',
+      covers:'Chant-along recitation of the whole text with meaning',
+      fit:'For learning the shlokas by ear rather than reading them',
+      url:'https://www.youtube.com/watch?v=WITUOwi3EYk' },
+
+    { id:'v-ooJEXECLODQ', kind:'video', videoId:'ooJEXECLODQ',
+      title:'संपूर्ण भगवद्गीता (हिन्दी) — अध्याय 1–18', speaker:'Full Hindi narration',
+      lang:['Hindi'], audience:'devotional', conf:'H', scope:'Full, single video',
+      covers:'The complete Gita in Hindi in one sitting',
+      fit:'For listening straight through rather than studying',
+      url:'https://www.youtube.com/watch?v=ooJEXECLODQ' },
+
+    { id:'gita-sarvapriyananda-pl', kind:'playlist', title:'Bhagavad Gita — complete verse-by-verse series',
+      speaker:'Swami Sarvapriyananda / Vedanta Society of New York', lang:['English'], audience:'secular', conf:'H',
+      scope:'170+ classes', covers:'All 18 chapters, verse by verse, over several years',
+      fit:'The most systematic English Gita series in the library',
+      playlistId:'PLDqahtm2vA72IzPW1nuJohTvoTGCJUKGR', coverVideoId:'QoHk4h4YWlg',
+      url:'https://www.youtube.com/playlist?list=PLDqahtm2vA72IzPW1nuJohTvoTGCJUKGR' },
+
+    { id:'gita-acharyaprashant-pl', kind:'playlist', title:'Acharya Prashant on the Bhagavad Gita',
+      speaker:'आचार्य प्रशांत', lang:['Hindi'], audience:'secular', conf:'H',
+      scope:'Large series', covers:'Chapter-wise, non-devotional Advaita commentary',
+      fit:'Resolves the Hindi Gita entry the original brief could only search for',
+      playlistId:'PLu1V2YqNWkrJiSDJhmL8-39nGshKCozv4', coverVideoId:'mBIviDJZkEY',
+      url:'https://www.youtube.com/playlist?list=PLu1V2YqNWkrJiSDJhmL8-39nGshKCozv4' },
+
+    { id:'gita-brahmananda-chant', kind:'playlist', title:'Bhagavad Gita chanting — complete 18 chapters, with subtitles',
+      speaker:'Swami Brahmananda / Chinmaya Mission', lang:['Sanskrit','English'], audience:'both', conf:'H',
+      scope:'18 chapters', covers:'Full chant of every chapter with English subtitles',
+      fit:'Exactly the recitation series the original brief flagged as “also cover”',
+      playlistId:'PLm6DKuwwu5zq9ixuLefeKHyJm2DEFmFuu',
+      url:'https://www.youtube.com/playlist?list=PLm6DKuwwu5zq9ixuLefeKHyJm2DEFmFuu' },
+
+    { id:'gita-hindi-complete', kind:'playlist', title:'श्रीमद्भगवद्गीता — सम्पूर्ण श्रृंखला (Hindi)',
+      speaker:'Hindi complete series', lang:['Hindi'], audience:'devotional', conf:'H',
+      scope:'Full 18 chapters', covers:'Chapter-wise Hindi recitation and explanation',
+      fit:'Hindi listeners who want the whole text in order',
+      playlistId:'PLldSvrjcLjHMN2D91Mxsb1lSEtDtwi3z2',
+      url:'https://www.youtube.com/playlist?list=PLldSvrjcLjHMN2D91Mxsb1lSEtDtwi3z2' },
+
+    { id:'gita-english-course', kind:'playlist', title:'English Bhagavad Gita course',
+      speaker:'Structured course format', lang:['English'], audience:'both', conf:'H',
+      scope:'Course-length', covers:'The Gita taught as a sequenced course rather than discourses',
+      fit:'Learners who want lesson structure over satsang',
+      playlistId:'PLI9pJ1j5Go3uI3vgrq-Jb_uEJq_-UAgMr',
+      url:'https://www.youtube.com/playlist?list=PLI9pJ1j5Go3uI3vgrq-Jb_uEJq_-UAgMr' }
+  ],
+
+  upanishads: [
+    { id:'v-CyCe-1E4MvM', kind:'video', videoId:'CyCe-1E4MvM',
+      title:'Isha Upanishad — Mantra 1, introduction', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 1',
+      covers:'īśāvāsyam idaṃ sarvam — the opening mantra, unpacked',
+      fit:'The single best starting point in the whole Upanishad section',
+      url:'https://www.youtube.com/watch?v=CyCe-1E4MvM' },
+
+    { id:'v-T9LqW5m0K4U', kind:'video', videoId:'T9LqW5m0K4U',
+      title:'Katha Upanishad — introduction', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 1',
+      covers:'Nachiketa and Yama; the frame of the death dialogue',
+      fit:'Narrative entry into the Upanishads for a first-time reader',
+      url:'https://www.youtube.com/watch?v=T9LqW5m0K4U' },
+
+    { id:'v-mfCK9OWq474', kind:'video', videoId:'mfCK9OWq474',
+      title:'Katha Upanishad — Mantras 2.3.14–18', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 44',
+      covers:'The closing mantras on liberation',
+      fit:'The other end of the same series',
+      url:'https://www.youtube.com/watch?v=mfCK9OWq474' },
+
+    { id:'v-EcAcpR6dXiM', kind:'video', videoId:'EcAcpR6dXiM',
+      title:'I of the I (Kena Upanishad)', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'~1.5 hr',
+      covers:'“The ear of the ear, the mind of the mind” — the knower behind knowing',
+      fit:'The clearest bridge from the Upanishads to philosophy of mind',
+      url:'https://www.youtube.com/watch?v=EcAcpR6dXiM' },
+
+    { id:'v-8mCkWGlO2x8', kind:'video', videoId:'8mCkWGlO2x8',
+      title:'Mandukya Upanishad — Chapter 1, Mantra 1', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 1',
+      covers:'AUM and the four states of consciousness',
+      fit:'The text most often cited alongside consciousness studies',
+      url:'https://www.youtube.com/watch?v=8mCkWGlO2x8' },
+
+    { id:'v-YmPVBdJRUnY', kind:'video', videoId:'YmPVBdJRUnY',
+      title:'Ānanda Vallī 1 of 4 (Taittiriya Upanishad)', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Part 1 of 4',
+      covers:'The five sheaths and the analysis of bliss',
+      fit:'Short, self-contained sub-series',
+      url:'https://www.youtube.com/watch?v=YmPVBdJRUnY' },
+
+    { id:'v-wBBN9uZ_H1E', kind:'video', videoId:'wBBN9uZ_H1E',
+      title:'Ānanda Vallī 2 of 4 (Taittiriya Upanishad)', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Part 2 of 4',
+      covers:'Continuation of the sheath analysis',
+      fit:'Follows directly from part 1',
+      url:'https://www.youtube.com/watch?v=wBBN9uZ_H1E' },
+
+    { id:'v-_KSeMGyy1Ic', kind:'video', videoId:'_KSeMGyy1Ic',
+      title:'Defining God, based on the Taittiriya Upanishad', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'~1 hr',
+      covers:'satyaṃ jñānam anantaṃ brahma as a definition rather than a devotion',
+      fit:'Standalone talk that works without the series around it',
+      url:'https://www.youtube.com/watch?v=_KSeMGyy1Ic' },
+
+    { id:'v-YEtN4UAQcEQ', kind:'video', videoId:'YEtN4UAQcEQ',
+      title:'Brihadaranyaka Upanishad — Mantras 2.4.1–2.4.5', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 3',
+      covers:'The Maitreyī dialogue — “not for the sake of the husband…”',
+      fit:'The most quoted passage in the largest Upanishad',
+      url:'https://www.youtube.com/watch?v=YEtN4UAQcEQ' },
+
+    { id:'v-ejFhxWhN5Og', kind:'video', videoId:'ejFhxWhN5Og',
+      title:'Brihadaranyaka Upanishad — Mantra 2.4.14', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'Class 10',
+      covers:'“Where there is duality, one sees another…”',
+      fit:'Continues the Maitreyī sequence',
+      url:'https://www.youtube.com/watch?v=ejFhxWhN5Og' },
+
+    { id:'v-bzLHJXQMCGA', kind:'video', videoId:'bzLHJXQMCGA',
+      title:'The Wisdom of the Upanishads I', speaker:'Swami Sarvapriyananda',
+      lang:['English'], audience:'secular', conf:'H', scope:'~1.5 hr',
+      covers:'Overview of the Upanishadic project across texts',
+      fit:'Best single talk to hand someone who has never read one',
+      url:'https://www.youtube.com/watch?v=bzLHJXQMCGA' },
+
+    { id:'v-JbapP5ah6vc', kind:'video', videoId:'JbapP5ah6vc',
+      title:'Ishavasya Upanishad — Talk 02 of 23', speaker:'Swami Swaroopananda / Chinmaya Mission',
+      lang:['English'], audience:'both', conf:'H', scope:'Talk 2 of 23',
+      covers:'Chinmaya-tradition exposition of the Isha',
+      fit:'A second voice on the same text, for comparison',
+      url:'https://www.youtube.com/watch?v=JbapP5ah6vc' },
+
+    { id:'v-4xinWI0Q7uU', kind:'video', videoId:'4xinWI0Q7uU',
+      title:'Prashna Upanishad — discourse', speaker:'Swami Pitambarananda',
+      lang:['English'], audience:'both', conf:'H', scope:'~1 hr',
+      covers:'The six questions put to Pippalāda',
+      fit:'Covers one of the Mukhya ten the brief left thin',
+      url:'https://www.youtube.com/watch?v=4xinWI0Q7uU' },
+
+    { id:'v-kfCdbgT34JI', kind:'video', videoId:'kfCdbgT34JI',
+      title:'Kaushitaki Upanishad — full audiobook, Chapter 1', speaker:'Narrated reading',
+      lang:['English'], audience:'both', conf:'H', scope:'Chapter 1',
+      covers:'A minor Upanishad rarely available in spoken form',
+      fit:'Fills one of the minor-Upanishad gaps the brief flagged',
+      url:'https://www.youtube.com/watch?v=kfCdbgT34JI' },
+
+    { id:'v-zTQpPljaFh8', kind:'video', videoId:'zTQpPljaFh8',
+      title:'Upanishads — A Scientific Approach (IIT Delhi online course, Session 2)', speaker:'IIT Delhi',
+      lang:['English'], audience:'secular', conf:'H', scope:'Course session', rigour:'rigorous',
+      covers:'The Upanishads handled as analytic philosophy in a university setting',
+      fit:'Academic framing rather than discourse — good for a skeptical audience',
+      url:'https://www.youtube.com/watch?v=zTQpPljaFh8' },
+
+    { id:'v-0xCcW-kp8DA', kind:'video', videoId:'0xCcW-kp8DA',
+      title:'10 Major Upanishads in 10 Minutes', speaker:'Summary overview',
+      lang:['English'], audience:'secular', conf:'H', scope:'~10 min',
+      covers:'One-line orientation to each of the Mukhya ten',
+      fit:'Map of the territory before committing to a series',
+      url:'https://www.youtube.com/watch?v=0xCcW-kp8DA' },
+
+    { id:'v-gUydQqS_mms', kind:'video', videoId:'gUydQqS_mms',
+      title:'Mandukya Upanishad explained — the four states of consciousness', speaker:'Mimansa, Episode 3',
+      lang:['English'], audience:'secular', conf:'H', scope:'Episode 3',
+      covers:'Jāgrat, svapna, suṣupti and turīya',
+      fit:'Short-form treatment of the Mandukya’s actual content',
+      url:'https://www.youtube.com/watch?v=gUydQqS_mms' },
+
+    { id:'v-jd5EX7s4hgA', kind:'video', videoId:'jd5EX7s4hgA',
+      title:'ईशोपनिषद् — मन्त्र 1: ईशावास्यमिदं सर्वम्', speaker:'Dr Surya Nanda',
+      lang:['Hindi'], audience:'both', conf:'H', scope:'Class 1',
+      covers:'Mantra-by-mantra Hindi exposition of the Isha',
+      fit:'The Hindi counterpart to Sarvapriyananda’s English Isha series',
+      url:'https://www.youtube.com/watch?v=jd5EX7s4hgA' },
+
+    { id:'v-VknKVBNJvqk', kind:'video', videoId:'VknKVBNJvqk',
+      title:'ईशोपनिषद् — मन्त्र 9–11: विद्या और अविद्या', speaker:'Dr Surya Nanda',
+      lang:['Hindi'], audience:'both', conf:'H', scope:'Class 9–11',
+      covers:'Knowledge and ignorance held together rather than opposed',
+      fit:'The Isha’s hardest passage, in Hindi',
+      url:'https://www.youtube.com/watch?v=VknKVBNJvqk' },
+
+    { id:'v-2AixlDGpzaQ', kind:'video', videoId:'2AixlDGpzaQ',
+      title:'प्रश्नोपनिषद् 6.1–7', speaker:'Dr Surya Nanda',
+      lang:['Hindi'], audience:'both', conf:'H', scope:'Class 11',
+      covers:'The sixth question — the sixteen parts of the person',
+      fit:'Hindi coverage of a text thin elsewhere in the library',
+      url:'https://www.youtube.com/watch?v=2AixlDGpzaQ' },
+
+    { id:'v-p68rgJypNKs', kind:'video', videoId:'p68rgJypNKs',
+      title:'ऐसे होते हैं उपनिषदों के ऋषि', speaker:'आचार्य प्रशांत',
+      lang:['Hindi'], audience:'secular', conf:'H', scope:'~1 hr',
+      covers:'What kind of mind the Upanishadic ṛṣi actually had',
+      fit:'Hindi, non-devotional; resolves the brief’s search-only entry',
+      url:'https://www.youtube.com/watch?v=p68rgJypNKs' },
+
+    { id:'v-WO0exOc0cVM', kind:'video', videoId:'WO0exOc0cVM',
+      title:'‘ना’ से उठता है उपनिषद्', speaker:'आचार्य प्रशांत',
+      lang:['Hindi'], audience:'secular', conf:'H', scope:'~45 min',
+      covers:'neti neti as method rather than mysticism',
+      fit:'Short Hindi talk on the via negativa',
+      url:'https://www.youtube.com/watch?v=WO0exOc0cVM' },
+
+    { id:'upa-mandukya-iitk', kind:'playlist', title:'“Who Am I?” according to the Mandukya Upanishad — at IIT Kanpur',
+      speaker:'Swami Sarvapriyananda', lang:['English'], audience:'secular', conf:'H',
+      scope:'Multi-part', covers:'The Mandukya presented to a university engineering audience',
+      fit:'Pitched at exactly the skeptical/technical listener the brief targets',
+      playlistId:'PLbkRUXLsC83vvcVrEyHy2ygsjtwGpzkK3', coverVideoId:'8mCkWGlO2x8',
+      url:'https://www.youtube.com/playlist?list=PLbkRUXLsC83vvcVrEyHy2ygsjtwGpzkK3' },
+
+    { id:'upa-kena-pl', kind:'playlist', title:'Kena Upanishad — full series',
+      speaker:'Swami Sarvapriyananda', lang:['English'], audience:'secular', conf:'H',
+      scope:'Multi-part', covers:'Verse-by-verse Kena',
+      fit:'Completes another of the Mukhya ten',
+      playlistId:'PLpbQ0Y6_cg2ViLMAId7c_a91IO2cKpnhZ', coverVideoId:'EcAcpR6dXiM',
+      url:'https://www.youtube.com/playlist?list=PLpbQ0Y6_cg2ViLMAId7c_a91IO2cKpnhZ' },
+
+    { id:'upa-108-hindi', kind:'playlist', title:'108 उपनिषद् — हिन्दी में',
+      speaker:'Hindi survey series', lang:['Hindi'], audience:'both', conf:'H',
+      scope:'Very large', covers:'Well beyond the Mukhya ten, into the minor Upanishads',
+      fit:'The widest Hindi coverage of the minor texts in the library',
+      playlistId:'PLC6oCYkd38ld7HMcW8JI5qMCMiIiAJboc',
+      url:'https://www.youtube.com/playlist?list=PLC6oCYkd38ld7HMcW8JI5qMCMiIiAJboc' },
+
+    { id:'upa-ganga-pl', kind:'playlist', title:'Upanishad Ganga — all episodes',
+      speaker:'Chinmaya Mission television series', lang:['Hindi'], audience:'both', conf:'H',
+      scope:'52 episodes', covers:'Dramatised episodes on Upanishadic and Puranic themes',
+      fit:'Narrative format — the easiest way in for a family audience',
+      playlistId:'PLFr_jkwUp0hi4wzPEWzbncdBGAq_Qczl2', coverVideoId:'TuiVHlYeiBg',
+      url:'https://www.youtube.com/playlist?list=PLFr_jkwUp0hi4wzPEWzbncdBGAq_Qczl2' },
+
+    { id:'v-TuiVHlYeiBg', kind:'video', videoId:'TuiVHlYeiBg',
+      title:'Upanishad Ganga — Episode 1: जीवन यात्रा! (Who Are You?)', speaker:'Chinmaya Mission',
+      lang:['Hindi'], audience:'both', conf:'H', scope:'~25 min',
+      covers:'The series opener, on identity',
+      fit:'Dramatised rather than discoursed',
+      url:'https://www.youtube.com/watch?v=TuiVHlYeiBg' },
+
+    { id:'v-VVorRBgW85g', kind:'video', videoId:'VVorRBgW85g',
+      title:'Upanishad Ganga — Episode 6: धर्म का मूल वेद (Dara Shikoh & the Vedas)', speaker:'Chinmaya Mission',
+      lang:['Hindi'], audience:'both', conf:'H', scope:'~25 min',
+      covers:'Dara Shikoh’s Persian translation of the Upanishads',
+      fit:'Genuine transmission history, dramatised',
+      url:'https://www.youtube.com/watch?v=VVorRBgW85g' }
+  ],
+
+  vedas: [
+    { id:'v-0HhQCX2T_GE', kind:'video', videoId:'0HhQCX2T_GE',
+      title:'What Is the Rig Veda? (Vedas for Beginners, Episode 0.1)', speaker:'Vedas for Beginners',
+      lang:['English'], audience:'secular', conf:'H', scope:'Episode 0.1',
+      covers:'What the Rigveda is, how it is structured, how it was transmitted',
+      fit:'The orientation the Vedas section previously lacked entirely',
+      url:'https://www.youtube.com/watch?v=0HhQCX2T_GE' },
+
+    { id:'v-aFc2i7Azubw', kind:'video', videoId:'aFc2i7Azubw',
+      title:'Rig Veda 1.1 — Agni, the fire that carries prayer', speaker:'Vedas for Beginners',
+      lang:['English'], audience:'secular', conf:'H', scope:'Episode 1.1',
+      covers:'The first hymn of the Rigveda, read closely',
+      fit:'Starts at the actual first line rather than summarising',
+      url:'https://www.youtube.com/watch?v=aFc2i7Azubw' },
+
+    { id:'v-kSSG7-sbH1c', kind:'video', videoId:'kSSG7-sbH1c',
+      title:'Introduction to the Rig Veda', speaker:'Swami Tattwamayananda (SF Vedanta)',
+      lang:['English'], audience:'secular', conf:'H', scope:'~1 hr',
+      covers:'Structure, ṛṣis, and the hymn as a form of thought',
+      fit:'Scholarly and accessible; resolves the brief’s search-only entry',
+      url:'https://www.youtube.com/watch?v=kSSG7-sbH1c' },
+
+    { id:'v-SZmdFd5aaVw', kind:'video', videoId:'SZmdFd5aaVw',
+      title:'Puruṣa Sūktam with svara and lyrics (Rig Veda 10.90)', speaker:'Vedic chanting with notation',
+      lang:['Sanskrit'], audience:'both', conf:'H', scope:'~15 min',
+      covers:'One of the most recited hymns, with the accent marks shown',
+      fit:'Follow the svara while listening — the closest thing to a lesson in recitation',
+      url:'https://www.youtube.com/watch?v=SZmdFd5aaVw' },
+
+    { id:'v-lW5WByctPsw', kind:'video', videoId:'lW5WByctPsw',
+      title:'Rig Veda chanting — Vedic mantras, Vol 1–3', speaker:'Traditional reciters',
+      lang:['Sanskrit'], audience:'both', conf:'H', scope:'Long-form',
+      covers:'Extended recitation for listening rather than study',
+      fit:'The oral tradition as sound, which is how it actually survives',
+      url:'https://www.youtube.com/watch?v=lW5WByctPsw' },
+
+    { id:'v-Wv_dmsJJx00', kind:'video', videoId:'Wv_dmsJJx00',
+      title:'ऋग्वेद, मण्डल 1, सूक्त 1', speaker:'Hindi recitation and meaning',
+      lang:['Hindi','Sanskrit'], audience:'both', conf:'H', scope:'Sūkta 1',
+      covers:'The first hymn with Hindi meaning',
+      fit:'Hindi entry point to the Rigveda text itself',
+      url:'https://www.youtube.com/watch?v=Wv_dmsJJx00' },
+
+    { id:'v-xKpCJ0P1m5Q', kind:'video', videoId:'xKpCJ0P1m5Q',
+      title:'चारों वेदों में क्या लिखा है — चारों वेदों का ज्ञान एक वीडियो में', speaker:'Spiritual Sadhana',
+      lang:['Hindi'], audience:'both', conf:'H', scope:'~30 min',
+      covers:'What each of the four Vedas actually contains',
+      fit:'Hindi overview before choosing a Samhita',
+      url:'https://www.youtube.com/watch?v=xKpCJ0P1m5Q' },
+
+    { id:'v-PKs43dlFkEM', kind:'video', videoId:'PKs43dlFkEM',
+      title:'Vedas, Vedāngas and Upāngas — Rig Veda introduction (Episode 6)', speaker:'Vedāngas lecture series',
+      lang:['English'], audience:'secular', conf:'H', scope:'Episode 6',
+      covers:'How the six Vedāngas relate to the Samhitas',
+      fit:'The structural map most Veda content skips',
+      url:'https://www.youtube.com/watch?v=PKs43dlFkEM' },
+
+    { id:'v-oroB5BpPjxo', kind:'video', videoId:'oroB5BpPjxo',
+      title:'Salient features of the Vedas (Episode 3)', speaker:'Vedāngas lecture series',
+      lang:['English'], audience:'secular', conf:'H', scope:'Episode 3',
+      covers:'Śruti and smṛti, recension, and the shape of the corpus',
+      fit:'Earlier episode of the same structured series',
+      url:'https://www.youtube.com/watch?v=oroB5BpPjxo' },
+
+    { id:'vedas-rigveda-english-pl', kind:'playlist', title:'Rig Veda in English — Canto 1',
+      speaker:'English translation readings', lang:['English'], audience:'secular', conf:'H',
+      scope:'Chapter-wise', covers:'Sequential English reading of the first maṇḍala',
+      fit:'Read-along companion to the Griffith translation in the Open Library',
+      playlistId:'PLBcEXAIa35VbnIhG3-5vSPf9ivWbeHX_l',
+      url:'https://www.youtube.com/playlist?list=PLBcEXAIa35VbnIhG3-5vSPf9ivWbeHX_l' }
+  ],
+
+  epics: [
+    { id:'v-TltC-AllzGY', kind:'video', videoId:'TltC-AllzGY',
+      title:'महाभारत — B. R. Chopra, Episodes 01–03', speaker:'B. R. Chopra (Pen Bhakti)',
+      lang:['Hindi'], audience:'devotional', conf:'H', scope:'Episodes 1–3',
+      covers:'The 1988 television Mahabharata from the beginning',
+      fit:'The version most of India actually knows the epic through',
+      url:'https://www.youtube.com/watch?v=TltC-AllzGY' },
+
+    { id:'v-vIBLKnUJxSI', kind:'video', videoId:'vIBLKnUJxSI',
+      title:'महाभारत — B. R. Chopra, Episodes 37–39', speaker:'B. R. Chopra (Pen Bhakti)',
+      lang:['Hindi'], audience:'devotional', conf:'H', scope:'Episodes 37–39',
+      covers:'The dice game and its aftermath',
+      fit:'Mid-series sample',
+      url:'https://www.youtube.com/watch?v=vIBLKnUJxSI' },
+
+    { id:'v-ukuwJhf66l8', kind:'video', videoId:'ukuwJhf66l8',
+      title:'महाभारत — B. R. Chopra, Episodes 73–75', speaker:'B. R. Chopra (Pen Bhakti)',
+      lang:['Hindi'], audience:'devotional', conf:'H', scope:'Episodes 73–75',
+      covers:'Deep into the Kurukshetra war',
+      fit:'Late-series sample',
+      url:'https://www.youtube.com/watch?v=ukuwJhf66l8' },
+
+    { id:'v--Utw1P4rJWE', kind:'video', videoId:'-Utw1P4rJWE',
+      title:'The Stories of the Mahabharata — Episode 1', speaker:'Sudipta Bhawmik',
+      lang:['English'], audience:'secular', conf:'H', scope:'Episode 1',
+      covers:'Podcast retelling, episode by episode, from the frame story',
+      fit:'Long-form narrative in English; good for commutes',
+      url:'https://www.youtube.com/watch?v=-Utw1P4rJWE' },
+
+    { id:'v-cZ9oILbfFHw', kind:'video', videoId:'cZ9oILbfFHw',
+      title:'The Stories of the Mahabharata — Episode 72: Day Eighteen of the War', speaker:'Sudipta Bhawmik',
+      lang:['English'], audience:'secular', conf:'H', scope:'Episode 72',
+      covers:'The final day at Kurukshetra',
+      fit:'Shows how far the retelling actually goes',
+      url:'https://www.youtube.com/watch?v=cZ9oILbfFHw' },
+
+    { id:'v-SPZlHWgFSm0', kind:'video', videoId:'SPZlHWgFSm0',
+      title:'Mahabharat women: the unsung heroes', speaker:'Ami Ganatra',
+      lang:['English'], audience:'secular', conf:'H', scope:'~1 hr',
+      covers:'The epic’s women read closely from the text, not the retellings',
+      fit:'Analytical, and a corrective to the television versions',
+      url:'https://www.youtube.com/watch?v=SPZlHWgFSm0' },
+
+    { id:'v-ykOpTHZuh-o', kind:'video', videoId:'ykOpTHZuh-o',
+      title:'Dwapar Katha — the stories of the Mahabharata', speaker:'Katha narration',
+      lang:['Hindi'], audience:'devotional', conf:'H', scope:'Series',
+      covers:'Episode-wise katha retelling',
+      fit:'Traditional storytelling register',
+      url:'https://www.youtube.com/watch?v=ykOpTHZuh-o' },
+
+    { id:'v-Lzfl95b8Uqs', kind:'video', videoId:'Lzfl95b8Uqs',
+      title:'महर्षि मरीचि, ऋषि कश्यप और प्रजापति दक्ष', speaker:'रामानंद सागर',
+      lang:['Hindi'], audience:'devotional', conf:'H', scope:'Episode',
+      covers:'Puranic frame narrative from the Ramanand Sagar productions',
+      fit:'Companion to the Ramayan series below',
+      url:'https://www.youtube.com/watch?v=Lzfl95b8Uqs' },
+
+    { id:'epic-ramayan-hindi-pl', kind:'playlist', title:'रामायण — सम्पूर्ण एपिसोड (Hindi)',
+      speaker:'रामानंद सागर', lang:['Hindi'], audience:'devotional', conf:'H',
+      scope:'Full series', covers:'The 1987 television Ramayan, episode by episode',
+      fit:'The most widely watched Ramayana adaptation ever made',
+      playlistId:'PLbrRQqwQBqbz6HZxtsnWYkT-UM-Eq6rVl', coverVideoId:'Lzfl95b8Uqs',
+      url:'https://www.youtube.com/playlist?list=PLbrRQqwQBqbz6HZxtsnWYkT-UM-Eq6rVl' }
+  ],
+
+  science: [
+    { id:'sci-surya-siddhanta', kind:'playlist', title:'Sūrya Siddhānta — lecture series',
+      speaker:'Sanskrit astronomy lectures', lang:['English','Hindi'], audience:'secular', conf:'H',
+      rigour:'vet-each', scope:'Series',
+      covers:'The classical siddhāntic astronomy text — planetary models, time reckoning, eclipses',
+      fit:'Directly covers a text the original brief listed as needed but had no source for. Vet individual episodes against history-of-astronomy scholarship.',
+      playlistId:'PLYIGqMW-_-ze5KyBQ1fbXv73IhXBQJZ13',
+      url:'https://www.youtube.com/playlist?list=PLYIGqMW-_-ze5KyBQ1fbXv73IhXBQJZ13' }
+  ],
+
+  yoga: [
+    { id:'v-dO4PTLKNiVQ', kind:'video', videoId:'dO4PTLKNiVQ',
+      title:'Quick & easy 10-minute yoga for beginners', speaker:'The Yoga Institute',
+      lang:['English'], audience:'secular', conf:'H', scope:'~10 min',
+      covers:'Short guided practice needing no equipment',
+      fit:'The Yoga Institute (Mumbai, founded 1918) is among the oldest organised yoga centres — practical rather than promotional',
+      url:'https://www.youtube.com/watch?v=dO4PTLKNiVQ' },
+
+    { id:'v-yVh-iyyHq_8', kind:'video', videoId:'yVh-iyyHq_8',
+      title:'Simple 10-minute practice for all beginners', speaker:'Dr. Hansaji Yogendra / The Yoga Institute',
+      lang:['English'], audience:'secular', conf:'H', scope:'~10 min',
+      covers:'Daily practice for health and well-being',
+      fit:'Repeatable daily session rather than a one-off class',
+      url:'https://www.youtube.com/watch?v=yVh-iyyHq_8' },
+
+    { id:'v-iCZsq34BBcQ', kind:'video', videoId:'iCZsq34BBcQ',
+      title:'The best time to go for a walk', speaker:'Dr. Hansaji Yogendra / The Yoga Institute',
+      lang:['English'], audience:'secular', conf:'H', scope:'Short',
+      covers:'Dinacharya applied to something ordinary',
+      fit:'Lifestyle guidance without the wellness-industry framing',
+      url:'https://www.youtube.com/watch?v=iCZsq34BBcQ' }
+  ],
+
+  sanskrit: [
+    { id:'sans-vak-shuddhi', kind:'playlist', title:'Vāk Śuddhi — the first foundational step to Sanskrit',
+      speaker:'Sanskrit pronunciation course', lang:['Sanskrit','English'], audience:'secular', conf:'H',
+      scope:'Foundational series', covers:'Correct articulation before grammar — the order the tradition actually teaches in',
+      fit:'What to do before Pravesha; pronunciation is where most self-teachers go wrong',
+      playlistId:'PLAPrVB8wngPmk3k_f-ySr0WWRRoHwmBj6',
+      url:'https://www.youtube.com/playlist?list=PLAPrVB8wngPmk3k_f-ySr0WWRRoHwmBj6' },
+
+    { id:'sans-reading-writing', kind:'playlist', title:'Sanskrit reading & writing practice — Week 2',
+      speaker:'Sanskrit beginner course', lang:['Sanskrit','English'], audience:'secular', conf:'H',
+      scope:'Weekly practice', covers:'Devanagari reading and writing drills',
+      fit:'The mechanical practice that graded courses assume you did separately',
+      playlistId:'PLAPrVB8wngPkV6yaYPa1-ofPT7-6WGqEw',
+      url:'https://www.youtube.com/playlist?list=PLAPrVB8wngPkV6yaYPa1-ofPT7-6WGqEw' }
+  ]
+};
+
+Object.keys(ADDITIONS).forEach(k => { LIBRARY[k].items = LIBRARY[k].items.concat(ADDITIONS[k]); });
+
+/* ------------------------------------------------------------------
+   Cover stills. A playlist or channel has no thumbnail URL you can
+   derive the way a video does, so without this every series tile falls
+   back to its glyph. Each id below is a real video from that same
+   source, which makes the tile art a direct i.ytimg.com image — no API
+   key, no CORS, no oEmbed round-trip.
+   ------------------------------------------------------------------ */
+const COVERS = {
+  'gita-mukund-hi':                 '68yJXLUKoJk',
+  'gita-holybg':                    'Zr3hEYRa1vE',
+  'gita-geeta-capsules':            'HZJ2Uv096Tw',
+  'gita-jayarow':                   'gllk4tK0dFE',
+  'gita-vedantany':                 'QoHk4h4YWlg',
+  'gita-acharya-prashant':          'mBIviDJZkEY',
+  'upa-sarvapriyananda':            '8mCkWGlO2x8',
+  'upa-drigdrishya':                'bzLHJXQMCGA',
+  'upa-tattwamayananda':            'mJ3sJ984bsQ',
+  'upa-acharyaprashant':            'p68rgJypNKs',
+  'upa-chinmaya-hi':                'JbapP5ah6vc',
+  'vedas-sfvedanta':                'kSSG7-sbH1c',
+  'vedas-vedantany':                'bzLHJXQMCGA',
+  'epic-ami-ganatra':               'lGlgywCl7a8',
+  'epic-bibek-debroy':              '-Utw1P4rJWE',
+  'yoga-isha':                      'vWlL1J_O7Ug',
+  'sans-parichaya':                 'xxoY5rKvDqM',
+  'sans-shikshanam':                'xxoY5rKvDqM',
+  'ved-sarvapriyananda-prakarana':  'bzLHJXQMCGA',
+  'ved-acharyaprashant-ashtavakra': 'p68rgJypNKs',
+  'ayu-charaka-bams':               null,
+  'sci-nptel-math':                 null
+};
+Object.keys(LIBRARY).forEach(k => LIBRARY[k].items.forEach(it => {
+  if (COVERS[it.id] && !it.coverVideoId) it.coverVideoId = COVERS[it.id];
+}));
+
 const CATS = Object.values(LIBRARY);
