@@ -97,7 +97,57 @@ const byId = Object.fromEntries(ALL.map(it => [it.id, it]));
 const catOf = it => LIBRARY[it.cat];
 
 /* ------------------------------ filter state ------------------------------ */
-const state = { aud: 'all', lang: 'all' };
+const state = { aud: 'all', lang: 'all', q: '' };
+
+const RECENT_STORE = 'pcr.recent';
+const RECENT_MAX = 8;
+
+function recentIds() {
+  try { return JSON.parse(localStorage.getItem(RECENT_STORE) || '[]'); } catch (e) { return []; }
+}
+function pushRecent(id) {
+  if (!byId[id]) return;
+  const next = [id].concat(recentIds().filter(x => x !== id)).slice(0, RECENT_MAX);
+  try { localStorage.setItem(RECENT_STORE, JSON.stringify(next)); } catch (e) {}
+}
+
+/* Search across everything a person might actually recall: the title, who is
+   speaking, what it covers, and the tradition it sits in. */
+const norm = s => String(s || '').toLowerCase();
+function searchIndex(it) {
+  const cat = catOf(it);
+  return norm([it.title, it.speaker, it.covers, it.fit, it.scope, it.search,
+               cat.title, cat.sanskrit, cat.tagline, (it.lang || []).join(' ')].join(' \u0000 '));
+}
+const wordRe = t => new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+
+function searchScore(it, terms) {
+  const cat = catOf(it);
+  const hay = searchIndex(it);
+  const title = norm(it.title), who = norm(it.speaker), tradition = norm(cat.title);
+  let score = 0;
+  for (const t of terms) {
+    if (!hay.includes(t)) return 0;          // every term must appear somewhere
+    score += 1;                              // matched, even if only in the description
+    const w = wordRe(t);
+    /* A whole-word hit beats a hit buried inside a longer word, and a term that
+       names the tradition should lift that tradition's own material. */
+    if (w.test(title))          score += 10; else if (title.includes(t)) score += 5;
+    if (w.test(tradition))      score += 6;
+    if (w.test(who))            score += 4;  else if (who.includes(t))   score += 2;
+  }
+  if (it.conf === 'H') score += 1;           // verified sources edge out unconfirmed ones
+  return score;
+}
+function searchResults() {
+  const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return ALL.filter(passes)
+    .map(it => ({ it, s: searchScore(it, terms) }))
+    .filter(x => x.s > 0)
+    .sort((a, b) => b.s - a.s || a.it.title.localeCompare(b.it.title))
+    .map(x => x.it);
+}
 
 function passes(it) {
   if (state.aud !== 'all' && it.audience !== state.aud && it.audience !== 'both') return false;
@@ -133,11 +183,6 @@ prefersLight.addEventListener('change', () => {
 $('#themeBtn').addEventListener('click', () =>
   applyTheme(resolvedTheme() === 'dark' ? 'light' : 'dark'));
 
-$('#menuBtn').addEventListener('click', function () {
-  const open = $('#tabs').classList.toggle('open');
-  this.setAttribute('aria-expanded', String(open));
-});
-
 /* ------------------------------ badges ------------------------------ */
 function badges(it) {
   const out = [];
@@ -166,7 +211,7 @@ function catTile(cat, section, count) {
     + '</a>';
 }
 
-function itemTile(it) {
+function itemTile(it, showCat) {
   const cat = catOf(it);
   const href = it.kind === 'video' ? '#' : '#/course/' + it.id;
   const tag  = it.kind === 'video' ? 'button' : 'a';
@@ -195,6 +240,7 @@ function itemTile(it) {
       + (it.kind === 'video' && it.scope ? '<span class="thumb-len">' + esc(it.scope) + '</span>' : '')
     + '</span>'
     + '<span class="item-body">'
+      + (showCat ? '<span class="item-cat">' + esc(cat.title) + '</span>' : '')
       + '<h4>' + esc(it.title) + '</h4>'
       + '<span class="item-by">' + esc(it.speaker) + '</span>'
       + '<span class="item-desc">' + esc(it.covers || it.fit || '') + '</span>'
@@ -245,6 +291,28 @@ function rail() {
 }
 
 /* ============================== VIEWS ============================== */
+
+function viewSearch() {
+  const hits = searchResults();
+  $('#fcount').textContent = hits.length + (hits.length === 1 ? ' match' : ' matches');
+  return '<section class="sec"><div class="wrap">'
+    + '<div class="sec-head"><div class="sec-kicker">Search</div>'
+    + '<h2>' + hits.length + (hits.length === 1 ? ' result' : ' results') + ' for “' + esc(state.q) + '”</h2>'
+    + '<p>Across every tradition, in both sections. Audience and language filters still apply.</p></div>'
+    + (hits.length
+        ? '<div class="grid items">' + hits.map(it => itemTile(it, true)).join('') + '</div>'
+        : emptyState('Nothing matches “' + state.q + '”. Try a speaker, a text, or a tradition.'))
+    + '</div></section>';
+}
+
+function continueRail() {
+  const items = recentIds().map(id => byId[id]).filter(Boolean);
+  if (!items.length) return '';
+  return '<section class="sec" style="padding-top:0"><div class="wrap">'
+    + '<div class="rail-head"><h3>Continue</h3><span>Where you left off</span></div>'
+    + '<div class="grid items">' + items.slice(0, 4).map(it => itemTile(it, true)).join('') + '</div>'
+    + '</div></section>';
+}
 
 function viewSection(section) {
   const isLessons = section === 'lessons';
@@ -495,7 +563,9 @@ function route() {
 
   if (head === 'lessons' || head === 'series') {
     showFilters = true;
-    html = seg[1] ? viewCategory(head, seg[1]) : (seg.length === 1 && head === 'lessons' ? hero() : '') + viewSection(head);
+    html = seg[1]
+      ? viewCategory(head, seg[1])
+      : (head === 'lessons' ? hero() + continueRail() : '') + viewSection(head);
   } else if (head === 'course') {
     tab = 'series';
     html = viewCourse(seg[1]);
@@ -504,15 +574,16 @@ function route() {
   else if (head === 'embed')     { html = viewEmbed(); }
   else                           { html = notFound(); tab = null; }
 
+  /* A live query replaces whatever view the route would have shown. */
+  if (state.q) { html = viewSearch(); showFilters = true; }
+
   $('#filterbar').hidden = !showFilters;
   $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
-  $('#tabs').classList.remove('open');
-  $('#menuBtn').setAttribute('aria-expanded', 'false');
 
   app.innerHTML = html;
   reveal();
   enrichThumbs();
-  if (head === 'course') initCourse(byId[seg[1]]);
+  if (head === 'course') { pushRecent(seg[1]); initCourse(byId[seg[1]]); }
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
@@ -522,6 +593,7 @@ const overlay = $('#overlay'), ovBox = $('#ovBox');
 function openPlayer(id) {
   const it = byId[id];
   if (!it || !it.videoId) return;
+  pushRecent(id);
   ovBox.innerHTML =
       '<div class="ov-frame"><iframe src="https://www.youtube.com/embed/' + encodeURIComponent(it.videoId)
     + '?autoplay=1&rel=0" title="' + esc(it.title)
@@ -683,6 +755,41 @@ $('#langChips').addEventListener('click', e => {
   state.lang = b.dataset.lang;
   $$('#langChips .chip').forEach(c => c.classList.toggle('on', c === b));
   route();
+});
+
+/* ============================== SEARCH BOX ============================== */
+const qInput = $('#q'), qClear = $('#qClear');
+let qTimer = null;
+
+function applyQuery(v) {
+  state.q = v.trim();
+  qClear.hidden = !state.q;
+  route();
+}
+qInput.addEventListener('input', () => {
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => applyQuery(qInput.value), 140);
+});
+qInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { qInput.value = ''; applyQuery(''); qInput.blur(); }
+});
+qClear.addEventListener('click', () => { qInput.value = ''; applyQuery(''); qInput.focus(); });
+
+/* "/" focuses search, the way every library UI does it. */
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+  e.preventDefault();
+  qInput.focus();
+  qInput.select();
+});
+
+/* Following a link out of the results is a deliberate exit from searching. */
+$('#app').addEventListener('click', e => {
+  if (state.q && e.target.closest('a[href^="#/"]')) {
+    qInput.value = ''; state.q = ''; qClear.hidden = true;
+  }
 });
 
 /* ============================== BOOT ============================== */

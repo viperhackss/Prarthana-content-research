@@ -21,7 +21,16 @@ Plus three reference views: **Open Library** (public-domain text sources with li
 status), **The Record** (the documented history-of-science material, stated carefully),
 and **Embedding** (YouTube ToS and the badge legend).
 
-## Design
+## Type & design
+
+**League Spartan** carries every heading — a geometric sans set at 800–900 with tight
+negative tracking, so the hierarchy reads as weight rather than size. **Cabin** carries
+body and UI at 500–700; it is a humanist sans with an open aperture that holds up at
+12–13px, which most of this interface is. **Calibri** sits next in both fallback stacks,
+so a machine without the webfonts still lands on a humanist sans rather than Arial.
+Devanagari runs in Noto Sans Devanagari. Sizes come from a single token scale
+(`--fs-micro` → `--fs-4xl`), with the display sizes on `clamp()` so they track viewport
+width instead of snapping at breakpoints.
 
 Each of the ten categories is represented by a geometric line-art glyph drawn as inline
 SVG — a 24-spoke dharma wheel for the Gita, concentric sheaths converging on a bindu for
@@ -82,11 +91,28 @@ verified, playlist id *not* confirmed). This app does not paper over that distin
 Two further badges carry the brief's rigour flags: `Rigorous` (NPTEL / IIT-grade) and
 `Vet each` (mixed-quality space — check every video before including it).
 
-## Filters
+## Finding things
 
+- **Search** across every tradition and both sections at once — matches title, speaker,
+  what it covers, and the tradition itself. Press `/` from anywhere to focus it.
+  Ranking favours whole-word hits over substrings, lifts the tradition whose name you
+  typed, and breaks ties toward verified sources — so "gita" leads with the Bhagavad
+  Gita series rather than the Ashtavakra Gita.
+- **Continue** — the last few things you opened, on the home view.
 - **Audience** — All / Secular / Devotional, implementing the brief's
   "Secular ↔ Devotional toggle" so the same scripture surfaces different sources.
 - **Language** — All / English / Hindi / Sanskrit.
+
+## Mobile
+
+Built for a phone first, not shrunk to fit one. Section tabs and filter chips become
+horizontal scroll rails rather than stacking into rows that push content off-screen; the
+result count moves to the front of the filter rail so it stays visible without scrolling.
+Every control clears a 44px touch target. The player goes full-bleed under 640px, the
+course view stacks its syllabus below the player under 1024px, and safe-area insets keep
+the header and footer clear of notches and home indicators. Hover-only affordances are
+replaced with always-visible ones on coarse pointers. Verified with no sideways scroll
+across 320–1440px on every route, in both themes.
 
 ## Files
 

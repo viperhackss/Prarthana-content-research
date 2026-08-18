@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=League+Spartan:wght@600;700;800;900&family=Noto+Sans+Devanagari:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23d9a441' stroke-width='6'%3E%3Ccircle cx='50' cy='50' r='42'/%3E%3Ccircle cx='50' cy='50' r='24'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='%23d9a441'/%3E%3C/svg%3E">
 </head>
@@ -201,40 +201,49 @@
       <span class="brand-txt"><b>Prarthana</b><span>Content Research</span></span>
     </a>
 
-    <nav class="tabs" id="tabs">
-      <a class="tab" href="#/lessons" data-tab="lessons">Videos &amp; Lessons</a>
-      <a class="tab" href="#/series"  data-tab="series">Lecture Series</a>
-      <a class="tab" href="#/library" data-tab="library">Open Library</a>
-      <a class="tab" href="#/record"  data-tab="record">The Record</a>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a class="tab" href="#/lessons" data-tab="lessons">Videos</a>
+      <a class="tab" href="#/series"  data-tab="series">Series</a>
+      <a class="tab" href="#/library" data-tab="library">Library</a>
+      <a class="tab" href="#/record"  data-tab="record">Record</a>
       <a class="tab" href="#/embed"   data-tab="embed">Embedding</a>
     </nav>
 
-    <span class="spacer"></span>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle colour theme"><svg><use href="#i-moon"/></svg></button>
-    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
   </div>
 </header>
 
-<div class="filters" id="filterbar" hidden>
-  <div class="wrap filters-in">
-    <div class="fgroup">
-      <span class="flabel">Audience</span>
-      <div class="chips" id="audChips">
-        <button class="chip on" data-aud="all">All</button>
-        <button class="chip" data-aud="secular">Secular</button>
-        <button class="chip" data-aud="devotional">Devotional</button>
-      </div>
+<div class="subbar">
+  <div class="wrap subbar-in">
+    <div class="search">
+      <svg class="search-i" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Search speakers, texts, topics…" aria-label="Search the library">
+      <button class="search-x" id="qClear" type="button" aria-label="Clear search" hidden>
+        <svg><use href="#i-x"/></svg>
+      </button>
     </div>
-    <div class="fgroup">
-      <span class="flabel">Language</span>
-      <div class="chips" id="langChips">
-        <button class="chip on" data-lang="all">All</button>
-        <button class="chip" data-lang="English">English</button>
-        <button class="chip" data-lang="Hindi">Hindi</button>
-        <button class="chip" data-lang="Sanskrit">Sanskrit</button>
+
+    <div class="filters" id="filterbar" hidden>
+      <div class="fgroup">
+        <span class="flabel">Audience</span>
+        <div class="chips" id="audChips">
+          <button class="chip on" data-aud="all">All</button>
+          <button class="chip" data-aud="secular">Secular</button>
+          <button class="chip" data-aud="devotional">Devotional</button>
+        </div>
       </div>
+      <div class="fgroup">
+        <span class="flabel">Language</span>
+        <div class="chips" id="langChips">
+          <button class="chip on" data-lang="all">All</button>
+          <button class="chip" data-lang="English">English</button>
+          <button class="chip" data-lang="Hindi">Hindi</button>
+          <button class="chip" data-lang="Sanskrit">Sanskrit</button>
+        </div>
+      </div>
+      <span class="fcount" id="fcount"></span>
     </div>
-    <span class="fcount" id="fcount"></span>
   </div>
 </div>
 
